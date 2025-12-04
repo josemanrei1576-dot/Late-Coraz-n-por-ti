@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Corazón Interactivo</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(to bottom, #ffe6e6, #ffb3ba);
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+        .heart {
+            font-size: 100px;
+            color: red;
+            cursor: pointer;
+            animation: beat 1s infinite;
+            transition: transform 0.2s;
+        }
+        .heart:hover {
+            transform: scale(1.1);
+        }
+        @keyframes beat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        .message {
+            margin-top: 20px;
+            font-size: 24px;
+            color: #333;
+            max-width: 400px;
+        }
+        .counter {
+            font-size: 18px;
+            margin-top: 10px;
+            color: #666;
+        }
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #ff69b4;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #ff1493;
+        }
+        .secret {
+            display: none;
+            margin-top: 20px;
+            font-size: 20px;
+            color: #d2691e;
+        }
+    </style>
+</head>
+<body>
+    <div class="heart" id="heart">❤️</div>
+    <div class="message" id="message">Haz clic en mi corazón para ver cuánto late por ti.</div>
+    <div class="counter">Latidos: <span id="counter">0</span></div>
+    <button id="revealBtn">Revelar un secreto</button>
+    <div class="secret" id="secret">Eres la razón por la que mi corazón late más fuerte cada día. Te amo infinitamente.</div>
+
+    <script>
+        let counter = 0;
+        const messages = [
+            "Cada latido es por ti.",
+            "Mi amor por ti es eterno.",
+            "Eres mi todo, mi razón de ser.",
+            "Con cada palpitar, te recuerdo.",
+            "Te quiero más que a nada en el mundo."
+        ];
+        let messageIndex = 0;
+
+        document.getElementById('heart').addEventListener('click', function() {
+            counter++;
+            document.getElementById('counter').textContent = counter;
+            document.getElementById('message').textContent = messages[messageIndex % messages.length];
+            messageIndex++;
+        });
+
+        document.getElementById('revealBtn').addEventListener('click', function() {
+            document.getElementById('secret').style.display = 'block';
+        });
+    </script>
+</body>
+</html>
